@@ -80,10 +80,12 @@
     const p = PLAYLIST[n - 1], L = LESSONS[n];
     const nav = `<nav class="pn">${n > 1 ? `<a href="#/l/${n - 1}">السابق</a>` : '<span></span>'}${n < PLAYLIST.length ? `<a href="#/l/${n + 1}">التالي</a>` : ''}</nav>`;
     let h = `<article class="lesson"><div class="lh">${bands(n)}<div><h1>${esc(p.title)}</h1><p class="hint">فيديو ${n} · ${Math.round(p.sec / 60)} دقيقة · رقمه عند المدرس ${p.orig}</p></div></div><section class="vid" id="vid"></section>`;
-    if (L && L.practical) h += `<section class="prac" id="s-prac"><h2>شوف التجربة عمليًا</h2><p class="hint">بعد ما تخلص فيديو الدكتور. فيديو قصير عربي فيه التجربة بس، من غير شرح نظري.</p><div class="pv"></div><p class="pmeta hint"></p><p>${fmt(L.practical.note)}</p>${L.labQuiz ? '<h3>أسئلة سريعة على التجربة</h3><div id="labquiz"></div>' : ''}</section>`;
+    if (L && (L.practical || L.labQuiz)) h += `<section class="prac" id="s-prac"><h2>شوف التجربة عمليًا</h2>` +
+      (L.practical ? `<p class="hint">بعد ما تخلص فيديو الدكتور. فيديو قصير عربي فيه التجربة بس، من غير شرح نظري.</p><div class="pv"></div><p class="pmeta hint"></p><p>${fmt(L.practical.note)}</p>` : '<p>ملقيناش فيديو عربي قصير فيه التجربة دي بالظبط. التجربة مكتوبة خطوة خطوة تحت في «طبّق بإيدك».</p>') +
+      `${L.labQuiz ? '<h3>أسئلة سريعة على التجربة</h3><div id="labquiz"></div>' : ''}</section>`;
     if (!L) h += '<section><p>الشرح والكويز بتوع الفيديو ده لسه ما اتكتبوش. الفيديو شغال عادي.</p></section>';
     else {
-      h += `<nav class="jump">${L.practical ? '<a data-to="s-prac">التجربة</a>' : ''}<a data-to="s-exp">الشرح</a><a data-to="s-key">المهم</a><a data-to="s-lab">طبّق بإيدك</a><a data-to="s-quiz">الكويز</a></nav>
+      h += `<nav class="jump">${L.practical || L.labQuiz ? '<a data-to="s-prac">التجربة</a>' : ''}<a data-to="s-exp">الشرح</a><a data-to="s-key">المهم</a><a data-to="s-lab">طبّق بإيدك</a><a data-to="s-quiz">الكويز</a></nav>
       <section class="idea"><p>${fmt(L.idea)}</p></section><section id="s-exp"><h2>الشرح</h2>` +
         L.sections.map(s => `<h3>${fmt(s.h)}</h3>${paras(s.p)}${s.table ? table(s.table) : ''}${s.figure ? Figures[s.figure]() : ''}${s.after ? `<p>${fmt(s.after)}</p>` : ''}`).join('') + '</section>';
       if (L.widget) h += '<section class="widget" id="widget"></section>';
