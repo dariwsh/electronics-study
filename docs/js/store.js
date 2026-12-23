@@ -3,7 +3,7 @@
   const KEY = 'electronics.v1';
   let s = {};
   try { s = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
-  for (const k of ['done', 'quiz', 'pos', 'bought']) s[k] = s[k] || {};
+  for (const k of ['done', 'quiz', 'labq', 'pos', 'bought']) s[k] = s[k] || {};
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} };
   window.Store = {
     get: (k, id) => s[k][id],

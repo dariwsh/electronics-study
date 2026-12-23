@@ -42,14 +42,26 @@
     else box.innerHTML = `<button class="btn" data-connect>وصّل فولدر الفيديوهات</button>${name}${yt}`;
   }
 
-  function quiz(box, n, qs) {
+
+  // فيديو التطبيق العملي: مش بيتحمل غير لما تدوس، علشان النت.
+  function practical(box, v) {
+    const url = `https://www.youtube.com/watch?v=${v.id}`;
+    const min = Math.max(1, Math.round(v.sec / 60));
+    box.querySelector('.pv').innerHTML = `<button class="pthumb" aria-label="شغّل فيديو التجربة"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy"><span>▶ شغّل التجربة (محتاج نت)</span></button>`;
+    box.querySelector('.pthumb').onclick = () => {
+      box.querySelector('.pv').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0" title="${esc(v.title)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+    };
+    box.querySelector('.pmeta').innerHTML = `${esc(v.title)} · ${min} دقيقة · قناة ${esc(v.by)} · <a class="link" href="${url}" target="_blank" rel="noopener">افتحه من يوتيوب</a>`;
+  }
+
+  function quiz(box, n, qs, key = 'quiz') {
     let right = 0, left = qs.length;
     box.innerHTML = qs.map((q, i) => {
       const o = q.o.map((t, k) => [t, k]).sort(() => Math.random() - 0.5);
       return `<fieldset data-q="${i}"><legend><span>${i + 1}</span> ${fmt(q.q)}</legend>${o.map(([t, k]) => `<button class="opt" data-k="${k}"><bdi>${fmt(t)}</bdi></button>`).join('')}<p class="why" hidden></p></fieldset>`;
     }).join('') + '<div class="score" role="status"></div>';
     box.onclick = e => {
-      if (e.target.closest('[data-again]')) { quiz(box, n, qs); box.scrollIntoView(); return; }
+      if (e.target.closest('[data-again]')) { quiz(box, n, qs, key); box.scrollIntoView(); return; }
       const b = e.target.closest('.opt'); if (!b || b.disabled) return;
       const fs = b.closest('fieldset'), q = qs[fs.dataset.q], ok = +b.dataset.k === q.a;
       fs.querySelectorAll('.opt').forEach(x => { x.disabled = true; if (+x.dataset.k === q.a) x.classList.add('ok'); });
@@ -58,7 +70,7 @@
       right += ok; left--;
       if (!left) {
         const pc = Math.round(right / qs.length * 100);
-        Store.set('quiz', n, Math.max(pc, Store.get('quiz', n) || 0));
+        Store.set(key, n, Math.max(pc, Store.get(key, n) || 0));
         box.querySelector('.score').innerHTML = `<b>${right} من ${qs.length}</b> ${pc >= 80 ? 'تمام، ادخل على اللي بعده.' : 'راجع الشرح وحل تاني.'} <button class="btn alt" data-again>حل تاني</button>`;
       }
     };
@@ -68,9 +80,10 @@
     const p = PLAYLIST[n - 1], L = LESSONS[n];
     const nav = `<nav class="pn">${n > 1 ? `<a href="#/l/${n - 1}">السابق</a>` : '<span></span>'}${n < PLAYLIST.length ? `<a href="#/l/${n + 1}">التالي</a>` : ''}</nav>`;
     let h = `<article class="lesson"><div class="lh">${bands(n)}<div><h1>${esc(p.title)}</h1><p class="hint">فيديو ${n} · ${Math.round(p.sec / 60)} دقيقة · رقمه عند المدرس ${p.orig}</p></div></div><section class="vid" id="vid"></section>`;
+    if (L && L.practical) h += `<section class="prac" id="s-prac"><h2>شوف التجربة عمليًا</h2><p class="hint">بعد ما تخلص فيديو الدكتور. فيديو قصير عربي فيه التجربة بس، من غير شرح نظري.</p><div class="pv"></div><p class="pmeta hint"></p><p>${fmt(L.practical.note)}</p>${L.labQuiz ? '<h3>أسئلة سريعة على التجربة</h3><div id="labquiz"></div>' : ''}</section>`;
     if (!L) h += '<section><p>الشرح والكويز بتوع الفيديو ده لسه ما اتكتبوش. الفيديو شغال عادي.</p></section>';
     else {
-      h += `<nav class="jump"><a data-to="s-exp">الشرح</a><a data-to="s-key">المهم</a><a data-to="s-lab">طبّق بإيدك</a><a data-to="s-quiz">الكويز</a></nav>
+      h += `<nav class="jump">${L.practical ? '<a data-to="s-prac">التجربة</a>' : ''}<a data-to="s-exp">الشرح</a><a data-to="s-key">المهم</a><a data-to="s-lab">طبّق بإيدك</a><a data-to="s-quiz">الكويز</a></nav>
       <section class="idea"><p>${fmt(L.idea)}</p></section><section id="s-exp"><h2>الشرح</h2>` +
         L.sections.map(s => `<h3>${fmt(s.h)}</h3>${paras(s.p)}${s.table ? table(s.table) : ''}${s.figure ? Figures[s.figure]() : ''}${s.after ? `<p>${fmt(s.after)}</p>` : ''}`).join('') + '</section>';
       if (L.widget) h += '<section class="widget" id="widget"></section>';
@@ -88,6 +101,8 @@
     if (L) {
       if (L.widget) Widgets[L.widget](view.querySelector('#widget'));
       quiz(view.querySelector('#quiz'), n, L.quiz);
+      if (L.practical) practical(view.querySelector('#s-prac'), L.practical);
+      if (L.labQuiz) quiz(view.querySelector('#labquiz'), n, L.labQuiz, 'labq');
       view.querySelector('.jump').onclick = e => { const t = e.target.dataset.to; if (t) view.querySelector('#' + t).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };
       view.querySelectorAll('.jump a').forEach(a => { a.tabIndex = 0; a.setAttribute('role', 'button'); a.onkeydown = e => { if (e.key === 'Enter') a.click(); }; });
     }

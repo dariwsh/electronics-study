@@ -1,5 +1,5 @@
 // بيتولد من build.py. ما تعدلوش بإيدك.
-const CACHE = 'electronics-5e1f892661';
+const CACHE = 'electronics-cd3d2eea27';
 const FILES = ["./", "css/style.css", "data/parts.js", "data/playlist.js", "icons/192.png", "icons/512.png", "js/app.js", "js/lesson.js", "js/store.js", "js/videos.js", "js/widgets.js", "lessons/01.js", "lessons/02.js", "lessons/03.js", "lessons/04.js", "lessons/05.js", "manifest.webmanifest"];
 self.addEventListener('install', e => e.waitUntil(
   caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
