@@ -1,6 +1,6 @@
 // بيتولد من build.py. ما تعدلوش بإيدك.
-const CACHE = 'electronics-50537265a8';
-const FILES = ["./", "css/style.css", "data/parts.js", "data/playlist.js", "icons/192.png", "icons/512.png", "js/app.js", "js/lesson.js", "js/store.js", "js/videos.js", "js/widgets.js", "lessons/01.js", "lessons/02.js", "lessons/03.js", "lessons/04.js", "lessons/05.js", "lessons/06.js", "lessons/07.js", "lessons/08.js", "lessons/09.js", "lessons/10.js", "lessons/11.js", "lessons/12.js", "lessons/13.js", "lessons/14.js", "lessons/15.js", "lessons/16.js", "lessons/17.js", "lessons/18.js", "lessons/19.js", "lessons/20.js", "manifest.webmanifest"];
+const CACHE = 'electronics-ec81af6871';
+const FILES = ["./", "css/style.css", "data/parts.js", "data/playlist.js", "icons/192.png", "icons/512.png", "js/app.js", "js/lesson.js", "js/store.js", "js/videos.js", "js/widgets.js", "lessons/01.js", "lessons/02.js", "lessons/03.js", "lessons/04.js", "lessons/05.js", "lessons/06.js", "lessons/07.js", "lessons/08.js", "lessons/09.js", "lessons/10.js", "lessons/11.js", "lessons/12.js", "lessons/13.js", "lessons/14.js", "lessons/15.js", "lessons/16.js", "lessons/17.js", "lessons/18.js", "lessons/19.js", "lessons/20.js", "lessons/21.js", "lessons/22.js", "lessons/23.js", "lessons/24.js", "lessons/25.js", "manifest.webmanifest"];
 self.addEventListener('install', e => e.waitUntil(
   caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(
