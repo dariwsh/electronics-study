@@ -87,7 +87,7 @@
     else {
       h += `<nav class="jump">${L.practical || L.labQuiz ? '<a data-to="s-prac">التجربة</a>' : ''}<a data-to="s-exp">الشرح</a><a data-to="s-key">المهم</a><a data-to="s-lab">طبّق بإيدك</a><a data-to="s-quiz">الكويز</a></nav>
       <section class="idea"><p>${fmt(L.idea)}</p></section><section id="s-exp"><h2>الشرح</h2>` +
-        L.sections.map(s => `<h3>${fmt(s.h)}</h3>${paras(s.p)}${s.table ? table(s.table) : ''}${s.figure ? Figures[s.figure]() : ''}${s.after ? `<p>${fmt(s.after)}</p>` : ''}`).join('') + '</section>';
+        L.sections.map(s => `<h3>${fmt(s.h)}</h3>${paras(s.p)}${s.table ? table(s.table) : ''}${s.figure ? Figures[s.figure]() : ''}${s.after ? (Array.isArray(s.after) ? paras(s.after) : `<p>${fmt(s.after)}</p>`) : ''}`).join('') + '</section>';
       if (L.widget) h += '<section class="widget" id="widget"></section>';
       if (L.fix) h += `<section class="fix"><h2>خد بالك: معلومة محتاجة تصحيح</h2>${L.fix.map(f => `<p class="say">${fmt(f.say)}</p><p>${fmt(f.truth)}</p>`).join('')}</section>`;
       h += `<section id="s-key"><h2>المهم تحفظه</h2>${list(L.key, 'ul', 'key')}</section>`;
