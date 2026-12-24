@@ -51,7 +51,7 @@
     box.querySelector('.pthumb').onclick = () => {
       box.querySelector('.pv').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0" title="${esc(v.title)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
     };
-    box.querySelector('.pmeta').innerHTML = `${esc(v.title)} · ${min} دقيقة · قناة ${esc(v.by)} · <a class="link" href="${url}" target="_blank" rel="noopener">افتحه من يوتيوب</a>`;
+    box.querySelector('.pmeta').innerHTML = `${esc(v.title)}${v.sec ? ` · ${min} دقيقة` : ''} · قناة ${esc(v.by)}${v.lang ? ` · ${esc(v.lang)}` : ''} · <a class="link" href="${url}" target="_blank" rel="noopener">افتحه من يوتيوب</a>`;
   }
 
   function quiz(box, n, qs, key = 'quiz') {
@@ -92,7 +92,9 @@
       if (L.fix) h += `<section class="fix"><h2>خد بالك: معلومة محتاجة تصحيح</h2>${L.fix.map(f => `<p class="say">${fmt(f.say)}</p><p>${fmt(f.truth)}</p>`).join('')}</section>`;
       h += `<section id="s-key"><h2>المهم تحفظه</h2>${list(L.key, 'ul', 'key')}</section>`;
       const b = L.lab;
-      h += `<section class="lab" id="s-lab"><h2>طبّق بإيدك</h2><h3>${fmt(b.title)}</h3><p>${fmt(b.goal)}</p><h4>تشتري إيه</h4>` +
+      h += `<section class="lab" id="s-lab"><h2>طبّق بإيدك</h2><h3>${fmt(b.title)}</h3><p>${fmt(b.goal)}</p>` +
+        (b.video === 'practical' ? '<p class="hint">اتفرج الأول على فيديو «شوف التجربة عمليًا» اللي فوق، وبعدين اعملها خطوة خطوة.</p>' : b.video ? `<h4>اتفرج على حد بيعملها الأول</h4><div class="labv"><div class="pv"></div><p class="pmeta hint"></p>${b.video.note ? `<p>${fmt(b.video.note)}</p>` : ''}</div>` : '') +
+        `<h4>تشتري إيه</h4>` +
         (b.buy.length ? `<ul class="buy">${b.buy.map(partRow).join('')}</ul>` : '<p>ولا حاجة. الدرس ده ببلاش.</p>') +
         `<h4>من البيت</h4><p>${b.home.map(fmt).join('، ')}.</p><h4>الخطوات</h4>${list(b.steps, 'ol')}<h4>المفروض تشوف إيه</h4><p>${fmt(b.expect)}</p><p class="safe"><b>السلامة:</b> ${fmt(b.safety)}</p></section>
         <section id="s-quiz"><h2>الكويز</h2><div id="quiz"></div></section>`;
@@ -104,6 +106,7 @@
       if (L.widget) Widgets[L.widget](view.querySelector('#widget'));
       quiz(view.querySelector('#quiz'), n, L.quiz);
       if (L.practical) practical(view.querySelector('#s-prac'), L.practical);
+      if (L.lab && L.lab.video && L.lab.video.id) practical(view.querySelector('.labv'), L.lab.video);
       if (L.labQuiz) quiz(view.querySelector('#labquiz'), n, L.labQuiz, 'labq');
       view.querySelector('.jump').onclick = e => { const t = e.target.dataset.to; if (t) view.querySelector('#' + t).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };
       view.querySelectorAll('.jump a').forEach(a => { a.tabIndex = 0; a.setAttribute('role', 'button'); a.onkeydown = e => { if (e.key === 'Enter') a.click(); }; });

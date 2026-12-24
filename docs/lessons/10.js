@@ -147,3 +147,4 @@ LESSONS[10] = {
   }
  ]
 };
+LESSONS[10].lab.video = "practical";

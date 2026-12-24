@@ -96,3 +96,4 @@ LESSONS[13] = {
   }
  ]
 };
+LESSONS[13].lab.video = {"id": "LtCxI5JY2rA", "by": "Farhan Sadik", "lang": "بالإنجليزي", "title": "Measuring Current in TinkerCAD!", "note": "بيركّب أفوميتر افتراضي في Tinkercad ويقيس بيه التيار في دايرة. ده اللي هتعمله في الخطوات تحت."};

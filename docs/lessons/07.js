@@ -186,3 +186,4 @@ LESSONS[7] = {
   }
  ]
 };
+LESSONS[7].lab.video = {"id": "Zl1gLFzk0qM", "by": "Arduino Mega Tuts", "lang": "بالإنجليزي", "title": "How to make hookup wire from ethernet cable", "note": "بيفتح سلك نت ويطلّع الأسلاك الصغيرة اللي جواه ويقشّر أطرافها علشان تنفع للوحة التجارب. نفس خطوات تجربتك بالظبط. ملقتش فيديو عربي للخطوة دي."};
